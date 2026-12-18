@@ -4,6 +4,17 @@ import {useVariantUrl} from '~/lib/variants';
 import {useState} from 'react';
 import {useNavigationContext} from '~/context/NavigationContext';
 
+// Same as Hydrogen's default shopifyLoader, plus quality=90 for cleaner card images
+function qualityLoader({src, width, height, crop}) {
+  if (!src) return '';
+  const url = new URL(src);
+  if (width) url.searchParams.append('width', Math.round(width).toString());
+  if (height) url.searchParams.append('height', Math.round(height).toString());
+  if (crop) url.searchParams.append('crop', crop);
+  url.searchParams.append('quality', '90');
+  return url.href;
+}
+
 /**
  * @param {{
  *   product:
@@ -48,7 +59,8 @@ export function ProductItem({product, loading}) {
           // aspectRatio="1/1"
           data={displayImage}
           loading={loading}
-          sizes="(min-width: 45em) 400px, 100vw"
+          sizes="(min-width: 45em) 33vw, 100vw"
+          loader={qualityLoader}
           onClick={() => setLastCollectionPath(pathname)}
         />
         {visibleSwatches.map((optionValue) => {
@@ -68,7 +80,8 @@ export function ProductItem({product, loading}) {
                   zIndex: '-1',
                   inset: 0,
                 }}
-                sizes="(min-width: 45em) 400px, 100vw"
+                sizes="(min-width: 45em) 33vw, 100vw"
+                loader={qualityLoader}
               />
             )
           );
